@@ -2,7 +2,7 @@ import './styles.css';
 
 export const metadata = {
   title: 'SenseCanvas X | Education Without Barriers',
-  description: 'An accessible learning workspace for exploring STEM across formats.',
+  description: 'A STEM workspace designed for learners with disabilities to find, study, and verify resources independently. Supports SDG Target 4.5.',
 };
 
 export default function Layout({ children }) {

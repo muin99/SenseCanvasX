@@ -4,7 +4,7 @@
 
 ## Problem and initial market
 
-**SDG Target 10.3 (Reduced Inequalities)** is the project’s impact target. Publishing a lesson in only one format can put learners with disabilities at a disadvantage. Giving learners equivalent ways to reach and use the same evidence supports equal opportunity. The pilot will test whether those alternatives reduce barriers to completing the same STEM tasks independently. [UN SDG 10](https://sdgs.un.org/goals/goal10)
+**SDG Target 4.5 (Quality Education)** is the project’s impact target. It calls for equal access to education and vocational training, including for people with disabilities. SenseCanvas X gives learners equivalent ways to reach and use the same lesson evidence. The pilot will test whether those alternatives help learners complete the same STEM tasks independently. [UN SDG 4](https://sdgs.un.org/goals/goal4)
 
 A learner can reach a calculus lesson and still be blocked by an unlabeled graph, inaccessible PDF, or video that omits a narrated explanation of the diagram. Moving between a web reader, captions, a graphing calculator, and a research assistant can make the learner reconstruct context each time. SenseCanvas X proposes a study workspace where one resource can be explored visually, as structured text and data, or through optional audio, with links back to evidence.
 
@@ -38,6 +38,10 @@ The proposed differentiator is a reusable, source-linked study packet. A chart q
 | Sign language | Explore human-produced Bangla Sign Language clips for partner lessons. Include Deaf-led review of signing and math terminology. | Automated sign generation and recognition belong in research with community partners. Provide captions and transcript independently. |
 
 ## Preference-based adaptation
+
+The prototype puts four direct entry points on the overview. Blind and low-vision learners can open a coordinate table and optional audio trace. Deaf and hard-of-hearing learners can open text study notes. Nonspeaking learners can search with their usual input device. Learners with cognitive or learning disabilities can open a plain-language research note. The same entry points are available to everyone in guest mode.
+
+For a later school pilot, co-design age-appropriate lessons with children with disabilities, their educators, and families. Test whether shorter instructions, predictable navigation, and self-paced practice let learners complete more steps independently. Use university and vocational learners for the first STEM pilot.
 
 Keep settings available before and after sign-in. Ask which formats people prefer. Show a short sample for each option, offer skip, and apply changes immediately. Combine options across vision, hearing, motor, reading, attention, and other needs. Support native screen readers, zoom and reflow, captions, conventional forms, and large controls by default. Respect the platform's color and contrast adjustments. A missed prompt could reflect noise, device permissions, fatigue, or personal choice, so recover by presenting another modality without assigning a diagnosis or recording a disability label. In a later opt-in build, suggestions can use explicit signals such as repeatedly choosing a table and can be declined or reversed. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [W3C cognitive accessibility guidance](https://www.w3.org/TR/coga-usable/)
 

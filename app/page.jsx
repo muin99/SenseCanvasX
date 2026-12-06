@@ -33,6 +33,12 @@ function Curve({ index = 4, decorative = false }) {
 }
 
 const profileDefaults = { large: false, contrast: false, simple: false, table: false, text: false };
+const accessPaths = [
+  { label: 'Use the keyboard or a screen reader', audience: 'For blind and low-vision learners', detail: 'Explore exact graph coordinates or play an audio trace.', view: 'graph', preferences: { table: true } },
+  { label: 'Read the lesson', audience: 'For Deaf and hard-of-hearing learners', detail: 'Open text study notes alongside the video source.', view: 'video', preferences: { text: true } },
+  { label: 'Search by typing', audience: 'For nonspeaking learners and anyone who prefers typing', detail: 'Find resources using a keyboard or your usual input device.', view: 'explore' },
+  { label: 'Read a plain-language explanation', audience: 'For learners with cognitive or learning disabilities', detail: 'Start with a simpler research note and open the source when ready.', view: 'research', preferences: { simple: true } },
+];
 
 export default function Workspace() {
   const [view, setView] = useState('home');
@@ -44,6 +50,7 @@ export default function Workspace() {
   const [filter, setFilter] = useState('');
   const [notice, setNotice] = useState('');
   const heading = useRef(null);
+  const searchInput = useRef(null);
   const navigated = useRef(false);
 
   useEffect(() => {
@@ -133,12 +140,21 @@ export default function Workspace() {
     </aside>
     <div className="workspace">
       <header className="topbar">
-        <form className="search" role="search" onSubmit={search}><Search size={20}/><input aria-label="Search learning resources" placeholder="Search lessons, graphs, and papers" value={query} onChange={event => setQuery(event.target.value)}/><button className="icon-button search-submit" aria-label="Search"><ArrowRight size={18}/></button></form>
+        <form className="search" role="search" onSubmit={search}><Search size={20}/><input ref={searchInput} aria-label="Search learning resources" placeholder="Search lessons, graphs, and papers" value={query} onChange={event => setQuery(event.target.value)}/><button className="icon-button search-submit" aria-label="Search"><ArrowRight size={18}/></button></form>
         <div className="actions"><button className="secondary access-button" onClick={() => go('settings')}><Accessibility size={19}/> <span>Access settings</span></button><button className="avatar" aria-label={name ? 'Open profile settings for ' + name : 'Sign in'} onClick={openProfile}>{name ? name.slice(0, 1).toUpperCase() : <Fingerprint size={21}/>}</button></div>
       </header>
       <main id="main" tabIndex={-1}>
         {view === 'home' ? <>
-          <div className="intro"><p className="eyebrow"><span className="status-dot"/> Your learning workspace</p><h1 tabIndex={-1} ref={heading}>{name ? 'Welcome, ' + name : 'Learn in your own way.'}</h1><p>Explore educational content in the formats that work for you.</p></div>
+          <div className="intro"><p className="eyebrow"><span className="status-dot"/> Built for learners with disabilities</p><h1 tabIndex={-1} ref={heading}>{name ? 'Welcome, ' + name : 'Learn in your own way.'}</h1><p>Find, study, and verify educational resources independently. Start as a guest and choose the formats you use.</p></div>
+          <section className="tool-section access-paths" aria-labelledby="access-paths-title">
+            <div className="section-title"><h2 id="access-paths-title">Choose a way to start</h2><button className="text-button" onClick={() => go('settings')}>Adjust access settings <ArrowRight size={16}/></button></div>
+            <div className="access-grid">{accessPaths.map(path => <button key={path.label} className="tool-card" onClick={() => {
+              if (path.preferences) setProfile(current => ({ ...current, ...path.preferences }));
+              if (path.view === 'explore') setFilter('');
+              go(path.view);
+              if (path.view === 'explore') requestAnimationFrame(() => searchInput.current?.focus());
+            }}><span className="tool-title">{path.label}</span><span className="access-audience">{path.audience}</span><span className="tool-copy">{path.detail}</span></button>)}</div>
+          </section>
           <section className="hero" aria-labelledby="feature-title">
             <div className="hero-content"><p className="hero-label"><Sparkles size={15}/> Featured in Graph Lab</p><h2 id="feature-title">Hear the shape<br/>of a parabola.</h2><p>Follow the curve visually, listen to its pitch change, or move through the coordinates one by one.</p><button className="primary hero-button" onClick={() => go('graph')}><Play size={17} fill="currentColor"/> Open graph lab <ArrowRight size={17}/></button></div>
             <div className="hero-art" aria-hidden="true"><div className="art-label"><span/> y = x²</div><Curve decorative/><div className="art-footer"><AudioLines size={20}/> Audio trace <span>·</span> Quadratic functions</div></div>
@@ -163,7 +179,7 @@ export default function Workspace() {
         </>}
         <p className="notice" role="status">{notice}</p>
       </main>
-      <footer className="workspace-footer"><span>SenseCanvas X</span><span>Education Without Barriers</span></footer>
+      <footer className="workspace-footer"><span>SenseCanvas X</span><a href="https://sdgs.un.org/goals/goal4">SDG Target 4.5 · Quality Education</a></footer>
     </div>
   </div>;
 }

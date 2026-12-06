@@ -77,6 +77,9 @@ main { width: min(100%, 1420px); margin: 0 auto; padding: 31px clamp(16px, 3vw, 
 .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .topbar .actions { flex-wrap: nowrap; }
 .tool-section { margin-top: 23px; }
+.access-paths { margin-bottom: 23px; }
+.access-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.access-audience { color: var(--accent); font-weight: 650; font-size: .85em; }
 .section-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 15px; margin-bottom: 10px; }
 .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
 .tool-card, .panel, .setup-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 18px; }
@@ -148,7 +151,7 @@ td, th { padding: 6px 12px; border-bottom: 1px solid var(--border); }
 @media (max-width: 520px) {
   .topbar { flex-wrap: wrap; gap: 6px; }
   .topbar .search { flex: 1 1 100%; }
-  .hero, .detail-grid, .tools-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero, .detail-grid, .tools-grid, .access-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-art { justify-self: start; }
 }
 @media (forced-colors: active) {

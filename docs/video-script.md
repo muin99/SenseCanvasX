@@ -2,9 +2,11 @@
 
 Replace **[team name]** with the registered team's name. Rehearse with a timer so the recording is at most 3 minutes. Record the prototype on screen and use the planned architecture slide during the technical explanation.
 
+Open by naming the people the app is designed for. Show how a blind learner can reach the coordinate table, a Deaf learner can open video study notes, a nonspeaking learner can type a search, and a learner with a cognitive or learning disability can open a plain-language explanation. Each path starts from the overview in guest mode.
+
 ## 0:00–0:30 · Introduction
 
-“We’re [team name], and this is SenseCanvas X, Education Without Barriers. Imagine opening a calculus lesson and finding its main graph inside an image your screen reader can’t describe. Or reaching a video whose key demonstration never appears in its captions. In Bangladesh, UNICEF reports that more than half of children with disabilities are out of school. We’re starting with a concrete problem in university STEM courses. Can learners reach and use the evidence in a lesson independently?”
+“We’re [team name], and this is SenseCanvas X, Education Without Barriers. We’re building it for learners with disabilities to find, study, and verify educational resources independently. Imagine opening a calculus lesson and finding its main graph inside an image your screen reader can’t describe, or reaching a video whose key demonstration never appears in its captions. We start with barriers like these in university STEM courses.”
 
 ## 0:30–2:25 · How it works and technology
 
@@ -24,7 +26,7 @@ Replace **[team name]** with the registered team's name. Rehearse with a timer s
 
 ## 2:25–2:45 · SDG
 
-“We support SDG Target 10.3 by removing barriers that put learners with disabilities at a disadvantage. In our pilot, we’ll compare whether learners can independently complete the same STEM tasks using their preferred formats and ask what barriers remain.”
+“SDG Target 4.5 calls for equal access to education and vocational training, including for people with disabilities. Our pilot will test whether learners can complete the same STEM tasks independently, check their answers, and find the source evidence using their preferred formats.”
 
 ## 2:45–3:00 · Launch and scale
 
