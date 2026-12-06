@@ -5,6 +5,7 @@ export const resources = [
 ];
 
 export const preferences = [
+  ['audio', 'Spoken support', 'Show read-aloud controls for workspace guidance and graph coordinates.'],
   ['large', 'Larger text', 'Increase text size across the workspace.'],
   ['contrast', 'High contrast', 'Use stronger boundaries and text contrast.'],
   ['simple', 'Plain language', 'Default to the simpler version of study notes.'],

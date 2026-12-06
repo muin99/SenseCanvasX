@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Accessibility, ArrowRight, AudioLines, Bookmark, BookOpen, ChartNoAxesCombined, Check, CircleHelp, Compass, ExternalLink, Fingerprint, LayoutGrid, Play, Search, Settings2, Sparkles, Video, Volume2 } from 'lucide-react';
 import { answers, points, preferences, resources, studyNotes } from './demo';
+import AccessSetup from './access-setup';
 
 const sections = [
   ['home', 'Overview', LayoutGrid], ['explore', 'Explore', Compass],
@@ -32,7 +33,7 @@ function Curve({ index = 4, decorative = false }) {
   </svg>;
 }
 
-const profileDefaults = { large: false, contrast: false, simple: false, table: false, text: false };
+const profileDefaults = { large: false, contrast: false, simple: false, table: false, text: false, audio: false };
 const accessPaths = [
   { label: 'Use the keyboard or a screen reader', audience: 'For blind and low-vision learners', detail: 'Explore exact graph coordinates or play an audio trace.', view: 'graph', preferences: { table: true } },
   { label: 'Read the lesson', audience: 'For Deaf and hard-of-hearing learners', detail: 'Open text study notes alongside the video source.', view: 'video', preferences: { text: true } },
@@ -46,6 +47,7 @@ export default function Workspace() {
   const [name, setName] = useState('');
   const [saved, setSaved] = useState([]);
   const [ready, setReady] = useState(false);
+  const [guided, setGuided] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('');
   const [notice, setNotice] = useState('');
@@ -59,14 +61,15 @@ export default function Workspace() {
       setProfile({ ...profileDefaults, ...previous.profile });
       setName(typeof previous.name === 'string' ? previous.name : '');
       setSaved(Array.isArray(previous.saved) ? previous.saved : []);
+      setGuided(previous.guided === true);
     } catch {}
     setReady(true);
   }, []);
 
   useEffect(() => {
     if (!ready) return;
-    try { localStorage.setItem('sensecanvas-demo', JSON.stringify({ profile, name, saved })); } catch {}
-  }, [ready, profile, name, saved]);
+    try { localStorage.setItem('sensecanvas-demo', JSON.stringify({ profile, name, saved, guided })); } catch {}
+  }, [ready, profile, name, saved, guided]);
 
   useEffect(() => {
     if (navigated.current) heading.current?.focus();
@@ -122,7 +125,7 @@ export default function Workspace() {
     </article>)}</div>;
   }
 
-  const activeTitle = titleById[view] || { login: 'Sign in', register: 'Create a demo profile', setup: 'Make it yours', help: 'Help and shortcuts' }[view];
+  const activeTitle = titleById[view] || { login: 'Sign in', register: 'Create a demo profile', setup: 'Make it yours', guided: 'Choose how you want to learn', help: 'Help and shortcuts' }[view];
   const results = resources.filter(item => {
     const text = [item.title, item.detail, item.tags].join(' ').toLowerCase();
     return filter.toLowerCase().split(/\s+/).every(word => text.includes(word));
@@ -146,6 +149,11 @@ export default function Workspace() {
       <main id="main" tabIndex={-1}>
         {view === 'home' ? <>
           <div className="intro"><p className="eyebrow"><span className="status-dot"/> Built for learners with disabilities</p><h1 tabIndex={-1} ref={heading}>{name ? 'Welcome, ' + name : 'Learn in your own way.'}</h1><p>Find, study, and verify educational resources independently. Start as a guest and choose the formats you use.</p></div>
+          {ready && !guided && <section className="panel stack" aria-labelledby="first-visit-title">
+            <h2 id="first-visit-title">Set up your access</h2>
+            <p>Choose spoken support, larger text, video study notes, or plain language. You can start studying right away.</p>
+            <div className="actions"><button className="primary" onClick={() => go('guided')}>Start guided setup</button><button className="secondary" onClick={() => { setGuided(true); heading.current?.focus(); }}>Skip guided setup</button></div>
+          </section>}
           <section className="tool-section access-paths" aria-labelledby="access-paths-title">
             <div className="section-title"><h2 id="access-paths-title">Choose a way to start</h2><button className="text-button" onClick={() => go('settings')}>Adjust access settings <ArrowRight size={16}/></button></div>
             <div className="access-grid">{accessPaths.map(path => <button key={path.label} className="tool-card" onClick={() => {
@@ -168,12 +176,18 @@ export default function Workspace() {
           <button className="text-button back" onClick={() => go('home')}>← Overview</button>
           <h1 tabIndex={-1} ref={heading}>{activeTitle}</h1>
           {view === 'explore' && <><p className="lede">Search the curated demo library or continue your search on the web.</p><div className="section-title"><h2>{filter ? 'Results for “' + filter + '”' : 'Learning resources'}</h2>{filter && <a className="secondary" href={'https://www.google.com/search?q=' + encodeURIComponent(filter)} target="_blank" rel="noreferrer">Search web (new tab) <ExternalLink size={16}/></a>}</div>{results.length ? renderResources(results) : <p>No demo items matched. Try calculus, graph, or chart.</p>}</>}
-          {view === 'graph' && <Graph key={String(profile.table)} tableFirst={profile.table} save={() => save('graph')} saved={saved.includes('graph')} notice={setNotice}/>}
+          {profile.audio && view !== 'guided' && readControls(view === 'explore' ? 'Explore. Use the search field to enter a topic. Results list the available learning resources.' : activeTitle)}
+          {view === 'guided' && <AccessSetup speak={speak} stop={() => window.speechSynthesis?.cancel()} apply={changes => {
+            setProfile(current => ({ ...current, ...changes }));
+            setGuided(true);
+            go('home');
+          }} skip={() => { setGuided(true); go('home'); }}/>}
+          {view === 'graph' && <Graph key={String(profile.table)} tableFirst={profile.table} save={() => save('graph')} saved={saved.includes('graph')} notice={setNotice} speak={profile.audio ? speak : undefined}/>}
           {view === 'video' && <VideoLesson key={String(profile.text)} textFirst={profile.text} simple={profile.simple} readControls={readControls} save={() => save('video')} saved={saved.includes('video')}/>}
           {view === 'research' && <Research simple={profile.simple} readControls={readControls} save={() => save('research')} saved={saved.includes('research')}/>}
           {view === 'assistant' && <Assistant go={go} readControls={readControls}/>}
           {view === 'saved' && <><p className="lede">Resources bookmarked on this device.</p>{saved.length ? renderResources(resources.filter(item => saved.includes(item.id))) : <div className="panel"><p>Your saved items will appear here.</p><button className="primary" onClick={() => { setFilter(''); go('explore'); }}>Browse resources <ArrowRight size={16}/></button></div>}</>}
-          {(view === 'settings' || view === 'setup') && <><p className="lede">Choose what works for you. You can combine preferences and change them anytime.</p><fieldset className="panel preference-list"><legend>Learning preferences</legend>{preferences.map(([id, label, description]) => <label className="preference" key={id}><input type="checkbox" checked={profile[id]} onChange={event => setProfile({ ...profile, [id]: event.target.checked })}/><span><strong>{label}</strong><small>{description}</small></span></label>)}</fieldset><div className="actions below"><button className="primary" onClick={() => go('home')}><Check size={18}/> {view === 'setup' ? 'Continue to workspace' : 'Done'}</button><button className="secondary" onClick={() => { setProfile(profileDefaults); setNotice('Preferences reset.'); }}>Reset preferences</button>{name && <button className="text-button" onClick={() => { setName(''); go('home'); }}>Sign out</button>}</div></>}
+          {(view === 'settings' || view === 'setup') && <><p className="lede">Choose what works for you. You can combine preferences and change them anytime.</p><fieldset className="panel preference-list"><legend>Learning preferences</legend>{preferences.map(([id, label, description]) => <label className="preference" key={id}><input type="checkbox" checked={profile[id]} onChange={event => setProfile({ ...profile, [id]: event.target.checked })}/><span><strong>{label}</strong><small>{description}</small></span></label>)}</fieldset><div className="actions below"><button className="primary" onClick={() => go('home')}><Check size={18}/> {view === 'setup' ? 'Continue to workspace' : 'Done'}</button><button className="secondary" onClick={() => go('guided')}>Start guided setup</button><button className="secondary" onClick={() => { setProfile(profileDefaults); setNotice('Preferences reset.'); }}>Reset preferences</button>{name && <button className="text-button" onClick={() => { setName(''); go('home'); }}>Sign out</button>}</div></>}
           {(view === 'login' || view === 'register') && <Profile mode={view} go={go} finish={value => { setName(value); go(view === 'register' ? 'setup' : 'home'); }}/>}
           {view === 'help' && <div className="panel stack"><h2>Navigate the workspace</h2><p>Use Tab or Shift+Tab to move between controls. Use Enter or Space to activate buttons. Use arrow keys on the graph slider.</p><p>Use Access settings to change the display and default formats. Graph audio and read aloud start only when requested.</p><button className="secondary" onClick={() => go('settings')}>Open access settings</button></div>}
         </>}
@@ -196,7 +210,7 @@ function Profile({ mode, go, finish }) {
   </div>;
 }
 
-function Graph({ tableFirst, save, saved, notice }) {
+function Graph({ tableFirst, save, saved, notice, speak }) {
   const [mode, setMode] = useState(tableFirst ? 'table' : 'curve');
   const [index, setIndex] = useState(4);
   const [playing, setPlaying] = useState(false);
@@ -256,6 +270,7 @@ function Graph({ tableFirst, save, saved, notice }) {
       {mode === 'curve' ? <Curve index={index}/> : <table><caption>Coordinates for y = x²</caption><thead><tr><th scope="col">x</th><th scope="col">y</th></tr></thead><tbody>{points.map(({ x, y }) => <tr key={x} className={point.x === x ? 'current-row' : ''}><th scope="row">{x}</th><td>{y}</td></tr>)}</tbody></table>}
       <label className="field slider">Trace a point<input type="range" min="0" max="8" value={index} aria-valuetext={'x ' + point.x + ', y ' + point.y} onChange={event => setIndex(Number(event.target.value))}/></label>
       <output>x = {point.x}, y = {point.y}</output>
+      {speak && <div className="actions below"><button className="secondary" onClick={() => speak('x equals ' + point.x + ', y equals ' + point.y)}>Read current coordinates</button><button className="secondary" onClick={() => speak('The curve falls toward its minimum at zero, zero, then rises.')}>Read graph summary</button></div>}
     </section><aside className="panel insight"><div className="tool-icon mint"><AudioLines size={24}/></div><h2>Listen to the curve</h2><p>The trace moves from x = −4 to x = 4. Higher y-values make higher notes.</p><button className="primary" onClick={playing ? stop : play}><Volume2 size={18}/> {playing ? 'Stop audio trace' : 'Play audio trace'}</button><h3>Points to look for</h3><p>The lowest point is (0, 0). The left and right sides mirror each other.</p></aside></div>
   </>;
 }
@@ -287,6 +302,6 @@ function Assistant({ go, readControls }) {
   const [selected, setSelected] = useState(null);
   return <><p className="lede">Choose a sample question to preview a source-grounded answer.</p><div className="panel stack"><p className="eyebrow"><Sparkles size={16}/> Scripted assistant preview</p><div className="actions">{answers.map((item, index) => <button className="secondary" aria-pressed={selected === index} key={item.question} onClick={() => setSelected(index)}>{item.question}</button>)}</div>
     <div aria-live="polite">{selected !== null && <p>{answers[selected].answer}</p>}</div>
-    {selected !== null && <>{readControls(answers[selected].answer)}<button className="text-button" onClick={() => go(answers[selected].source)}>Open source <ArrowRight size={16}/></button></>}
+    {selected !== null && <><details><summary>Preview the agent workflow</summary><ol className="notes below"><li>Identify the question and choose the relevant lesson.</li><li>Retrieve the supporting notes, chart values, or paper excerpt.</li><li>Verify the evidence and calculate chart answers from trusted values.</li><li>Present the answer in the learner’s preferred format with a link to the source.</li></ol><p>These steps illustrate the planned workflow using a prepared example.</p></details>{readControls(answers[selected].answer)}<button className="text-button" onClick={() => go(answers[selected].source)}>Open source <ArrowRight size={16}/></button></>}
   </div></>;
 }

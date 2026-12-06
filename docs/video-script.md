@@ -10,7 +10,7 @@ Open by naming the people the app is designed for. Show how a blind learner can 
 
 ## 0:30–2:25 · How it works and technology
 
-“Start as a guest or create a demo profile. Pick larger text, stronger contrast, a data-table default, or text-first video. Preferences can be combined and changed. This learner selects data table first.”
+“Start as a guest and choose how you want to learn. You can try the optional visual and audio samples or choose your formats immediately. This learner confirms spoken support and graph tables. Preferences can be combined and changed.”
 
 [Open Graph Lab. Move the slider or page through the table. Play a short audio trace.]
 
@@ -22,7 +22,7 @@ Open by naming the people the app is designed for. Show how a blind learner can 
 
 [Show the architecture slide.]
 
-“The Round 1 frontend uses sample content. In the build phase, we’ll take an owned bilingual lesson and preserve evidence anchors for transcript timestamps and chart coordinates. The assistant retrieves relevant segments and cites them. A separate calculation verifies numerical chart answers. Learners see the evidence and can switch formats without losing context. If the system can’t support an answer, it shows the relevant material and says where it fell short.”
+“The Round 1 frontend previews the workflow with prepared examples. The planned study agent starts with an owned bilingual lesson. It retrieves evidence linked to timestamps or chart rows, verifies calculations from trusted data, and presents the result in the learner’s chosen format. A teacher reviews uncertain chart extractions. Once that works, we’ll add approved web sources and permitted video captions.”
 
 ## 2:25–2:45 · SDG
 

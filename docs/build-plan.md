@@ -22,6 +22,8 @@ Track daily commits through the window. The roadmap assumes a team that can cove
 
 ## Technical design
 
+The proposed study agent takes a learner’s question and preferred formats, chooses an approved source, retrieves anchored evidence, and runs deterministic calculations when chart data is available. It returns a source-linked answer in the selected formats. Low-confidence extracts go to a teacher or specialist for review. The preview illustrates this sequence with prepared examples. The first pilot uses one owned bilingual lesson before adding web discovery, document uploads, or external media integrations. [Reference design](https://github.com/mdshihabshahriar/SenseCanvasX)
+
 1. Each permitted input becomes a source packet with origin, license or access terms, language, and stable evidence anchors such as timestamps, page numbers, equation IDs, or data rows.
 2. Normalize text and supplied data. Retain the originals and validate extracted chart values, units, and timestamps. Annotate AI-generated descriptions and whether a human reviewed them.
 3. Retrieve evidence scoped to the current packet using exact and semantic matches. Every displayed citation must resolve. Confirm numerical work with the verified source values and deterministic computation.

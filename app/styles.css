@@ -80,6 +80,9 @@ main { width: min(100%, 1420px); margin: 0 auto; padding: 31px clamp(16px, 3vw, 
 .access-paths { margin-bottom: 23px; }
 .access-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .access-audience { color: var(--accent); font-weight: 650; font-size: .85em; }
+.sample-swatch { width: 1em; height: 1em; border: 1px solid currentColor; }
+.sample-swatch.red { background: #bd343f; border-radius: 50%; }
+.sample-swatch.blue { background: #2453b5; }
 .section-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 15px; margin-bottom: 10px; }
 .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
 .tool-card, .panel, .setup-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 18px; }

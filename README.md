@@ -28,6 +28,8 @@ This static export uses local fixtures and browser-local storage for the display
 
 ## Documents
 
+First-visit guided setup offers optional visual and audio samples and lets learners confirm combined preferences. The study assistant includes a scripted preview of the planned evidence workflow. The design draws on the reference project’s needs-based onboarding, shared lesson blocks, and human review of uncertain chart extraction. [Reference repository](https://github.com/mdshihabshahriar/SenseCanvasX)
+
 - [Product research and technology decisions](docs/research.md)
 - [Build, validation, and submission plan](docs/build-plan.md)
 - [Seven-slide preliminary pitch PDF](docs/round-1-pitch.pdf)
